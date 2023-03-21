@@ -23,6 +23,16 @@ npm run gitpod-unmigrate && npm run gitpod-migrate
 
 # Deeplinks
 
+## Create a snapshot
+```
+cd packages/deeplinks && npm run snapshot:create && cd ../..;
+```
+
+## Load a snapshot
+```
+cd packages/deeplinks && npm run snapshot:last && cd ../..;
+```
+
 ## Get contain link which points to link
 ```ts
 const linkId = ;
