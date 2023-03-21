@@ -1,5 +1,41 @@
 # Deeplinks
 
+## Update a link-value
+```ts
+const linkId = PLACEHOLDER;
+const value = PLACEHOLDER;
+
+await deep.update(
+  {
+    id: linkId
+  },
+  {
+    value: value
+  },
+  {
+    table: (typeof value) + 's'
+  }
+)
+```
+
+## Update a value of a link
+```ts
+const linkId = PLACEHOLDER;
+const value = PLACEHOLDER;
+
+await deep.update(
+  {
+    link_id: linkId
+  },
+  {
+    value: value
+  },
+  {
+    table: (typeof value) + 's'
+  }
+)
+```
+
 ## Get a link whose value contains an object
 ```ts
 const value = PLACEHOLDER;
