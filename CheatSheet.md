@@ -5,7 +5,7 @@
 git pull --recurse-submodules &&
 $(
 for directory in */ ; do
-	cd ${directory}
+  cd ${directory}
   npm install
 done
 )
