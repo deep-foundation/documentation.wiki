@@ -1,5 +1,49 @@
 # Deeplinks
 
+## Delete link-instances from specific package
+```ts
+const PACKAGE_NAME = "@deep-foundation/device";
+
+await deep.delete({
+    up: {
+      parent: {
+        type_id: {
+          _id: ["@deep-foundation/core", "Contain"]
+        },
+        to: {
+          type: {
+            in: {
+              type_id: {
+                _id: ["@deep-foundation/core", "Contain"]
+              },
+              from: { string: { value: { _eq: PACKAGE_NAME  } } }
+            }
+          }
+        }
+      }
+    }
+  })
+```
+
+## Delete link and contain link pointing to it
+```ts
+let PACKAGE_NAME: string;
+let TYPE_NAME: string;
+let LINK: BoolExpLink /* = { type_id: {_id: [PACKAGE_NAME, TYPE_NAME]} } */;
+
+
+await deep.delete({
+  up: {
+    tree_id: await deep.id("@deep-foundation/core", "containTree"),
+    parent: {
+      type_id: { _id: ["@deep-foundation/core", "Contain"] },
+      to: LINK,
+      from_id: deep.linkId
+    }
+  }
+})
+```
+
 ## Insert handler
 
 ```ts
