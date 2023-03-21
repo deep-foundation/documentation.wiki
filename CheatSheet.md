@@ -1,5 +1,54 @@
 # Deeplinks
 
+## Delete links contained in package and links-instances of types from package
+```ts
+const packageName = "@deep-foundation/action-sheet";
+
+await deep.delete({
+    up: {
+      parent: {
+        type_id: {
+          _id: ["@deep-foundation/core", "Contain"]
+        },
+        to: {
+          type: {
+            in: {
+              type_id: {
+                _id: ["@deep-foundation/core", "Contain"]
+              },
+              from: { string: { value: { _eq: packageName  } } }
+            }
+          }
+        }
+      }
+    }
+  })
+
+await deep.delete({
+      up: {
+        "tree_id": {
+          "_id": [
+            "@deep-foundation/core",
+            "containTree"
+          ]
+        },
+        parent: {
+          type_id: {
+            _id: ["@deep-foundation/core", "Contain"]
+          },
+          to: {
+            type_id: {
+              _id: ["@deep-foundation/core", "Package"]
+            },
+            string: {
+              value: packageName 
+            }
+          }
+        }
+      }
+    })
+```
+
 ## Delete contain links which `to` does not exist
 ```ts
 const containLinksWhereTypeOfToLinkDoesNotExist = [];
