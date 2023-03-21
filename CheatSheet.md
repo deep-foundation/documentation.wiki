@@ -342,7 +342,7 @@ const handlerInsertData: MutationInputLink = {
 const handleOperationData: MutationInputLink = {
   type_id: handleOperationLinkId,
   from_id: triggerTypeLinkId,
-  to_id: handlerInsertData,
+  to_id: handlerInsertData.id,
   in: {
     data: {
       type_id: containTypeLinkId,
