@@ -1,5 +1,45 @@
 # Deeplinks
 
+## Query links up to a tree and link
+```ts
+{
+  down: {
+    tree_id: treeId,
+    link_id: parentId 
+  }
+}
+```
+
+## Query links down to a tree and link
+```ts
+{
+  up: {
+    tree_id: treeId,
+    link_id: parentId 
+  }
+}
+```
+
+## Query links up to a tree and parent link
+```ts
+{
+  down: {
+    tree_id: treeId,
+    parent_id: parentId 
+  }
+}
+```
+
+## Query links down to a tree and parent link
+```ts
+{
+  up: {
+    tree_id: treeId,
+    parent_id: parentId 
+  }
+}
+```
+
 ## Delete links contained in package and links-instances of types from package
 ```ts
 const packageName = "@deep-foundation/action-sheet";
