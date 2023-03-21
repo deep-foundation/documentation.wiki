@@ -1,30 +1,33 @@
-Ладно, возвращаемся к зависимостям. 
-Сейчас есть единственный способ установить зависимость от другого пакета.
-Давайте для примера использовать нотацию связей. Пусть 0 это отсутствие ссылки на другую связь.
+# FAQ
+## How to specify package dependencies
+Now there is only one way to establish a dependency on another package.
+Let's use link notation for the example. Let 0 be the absence of a link to another link.
 ```
 (from type to)
 ```
 
-Так вот под использованием связи другой связью я имею ввиду следующее:
-Допустим есть связь `a`.
-Тогда другая связь может её использовать так:
+So by using a link by another link, I mean the following:
+Suppose there is a link `a`.
+Then the other link can use it like this:
 ```
-(a 0 0) - в качестве from
-(0 a 0) - в качестве type
-(0 0 a) - в качестве to
+(a 0 0) - as from
+(0 a 0) - as type
+(0 0 a) - as to
 ```
 
-Так вот, если связь `a` находится в другом пакете, то есть существует связь `(package1 Contain a)`, то `package1` будет зависимостью пакета `package2` если существует одна из следующих связей:
+So, if the `a` link is in another package, that is, there is a link `(package1 Contain a)`, then `package1` will be a dependency of package `package2` if one of the following links exists:
 ```
 (package2 Contain (a 0 0))
-(package2 Contain (0 a 0))
+(package2 Contain (a 0 a 0))
 (package2 Contain (0 0 a))
 ```
 
-Из этого следует две проблемы:
-У нас сейчас нет механизма задать зависимость между пакетами никаким другим способом. А значит если `package2` явно не использует связи из `package1` как показано выше, то `package1` никак не станет зависимостью пакета `package2`.
-Если вы используете в handler те пакеты, которые не являются зависимостью для `package2` то `deep.id` имеет риск не обнаружить их, так как они не установятся автоматически при установке пакета.
+Two problems follow from this:
+We currently have no mechanism for specifying dependencies between packages in any other way. Which means if `package2` does not explicitly use links from `package1` as shown above, then `package1` will not become a dependency of package `package2` in any way.
+If you use those packages in the handler which are not dependent on `package2` then `deep.id` has the risk of not detecting them, since they won't install automatically when you install the package.
 
-И вопрос заключается вот в чём - у вас уже возникла ситуация которая попадает под проблему или нет?
+And the question is this - do you already have a situation that falls under the problem or not?
 
-И да, всё это время вы использовали `@deep-foundation/core` пакет именно как зависимость, он абсолютно такой же пакет как и любой, единственная разница, что он устанавливается сразу в миграциях Дипа, то есть ещё до его первого запуска.
+And yes, all this time you have been using `@deep-foundation/core` package exactly as a dependency, it is exactly the same package as any other, the only difference is that it is installed immediately in Deep migrations, that is even before it is first run.
+
+Translated with www.DeepL.com/Translator (free version)
