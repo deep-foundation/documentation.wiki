@@ -1,5 +1,25 @@
 # Deeplinks
 
+## Delete contain links which `to` does not exist
+```ts
+const containLinksWhereTypeOfToLinkDoesNotExist = [];
+const {data: containLinks} = await deep.select({
+  type_id: {
+		_id: ["@deep-foundation/core", "Contain"],
+	},
+  from_id: deep.linkId
+});
+for (const containLink of containLinks) {
+  const {data: [{type_id}]} = await deep.select(containLink.to_id);
+  const { data } = await deep.select(type_id);
+  if(data.length === 0) {
+    containLinksWhereTypeOfToLinkDoesNotExist.push(containLink)
+  }
+}
+await deep.delete(containLinksWhereTypeOfToLinkDoesNotExist.map(link => link.id))
+```
+
+
 ## Delete link-instances from specific package
 ```ts
 const PACKAGE_NAME = "@deep-foundation/device";
