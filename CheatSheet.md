@@ -1,5 +1,19 @@
 # Deeplinks
 
+## Insert value-link
+```ts
+const value = /* "Value" / 123 / {property: value}  */;
+const linkId = ;
+await deep.insert(
+  {
+    link_id: linkId, value: value 
+  },
+  {
+    table: `${typeof value}s`
+  }
+);
+```
+
 ## Query links up to a tree and link
 ```ts
 {
