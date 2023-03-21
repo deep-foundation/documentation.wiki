@@ -1,5 +1,13 @@
 # Deeplinks
 
+## Login as admin
+```ts
+const adminLinkId = await deep.id('deep', 'admin');
+await deep.login({
+  linkId: adminLinkId,
+});
+```
+
 ## Initialize JS deep client
 ```ts
 const unloginedDeep = new DeepClient({ apolloClient });
