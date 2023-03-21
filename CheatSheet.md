@@ -1,5 +1,16 @@
 # Dev
 
+## Update
+```ts
+git pull --recurse-submodules &&
+$(
+for directory in */ ; do
+	cd ${directory}
+  npm install
+done
+)
+```
+
 ## Hard Cleaning (?????)
 ```
 npm run gitpod-unmigrate; npm run docker-clear; npm run rm-migrates; npm run gitpod-engine; npm run gitpod-migrate;
