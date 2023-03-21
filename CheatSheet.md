@@ -1,5 +1,20 @@
 # Deeplinks
 
+## Get contain link which points to link
+```ts
+const linkId = ;
+await deep.select(
+  {
+    to_id: linkId,
+    type_id: {
+      _id: [
+        '@deep-foundation/core', 'Contain'
+      ]
+    }
+  }
+);
+```
+
 ## Update a link-value
 ```ts
 const linkId = PLACEHOLDER;
