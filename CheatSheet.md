@@ -1,5 +1,17 @@
 # Deeplinks
 
+## Get a link whose value contains an object
+```ts
+const value = PLACEHOLDER;
+await deep.select({
+  [typeof value]: {
+    value: {
+      _contains: value,
+    },
+  },
+});
+```
+
 ## Login as admin
 ```ts
 const adminLinkId = await deep.id('deep', 'admin');
