@@ -1,4 +1,7 @@
 # Deeplinks
+
+## Insert handler
+
 ```ts
 const syncTextFileTypeLinkId = await deep.id("@deep-foundation/core", "SyncTextFile")
 const containTypeLinkId = await deep.id("@deep-foundation/core", "Contain")
