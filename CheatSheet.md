@@ -1,3 +1,5 @@
+
+***
 # Dev
 
 ## Update
@@ -106,6 +108,14 @@ await deep.login({
 
 ## Initialize JS deep client
 ```ts
+const graphQlPath: string = /* process.env.NEXT_PUBLIC_GQL_PATH */;
+const ssl: boolean = /* !!~process.env.NEXT_PUBLIC_GQL_PATH.indexOf('localhost') ? false : true */;
+const apolloClient = generateApolloClient({
+  path: graphQlPath,
+  ssl: ssl,
+  // admin token in prealpha deep secret key
+  // token: 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJodHRwczovL2hhc3VyYS5pby9qd3QvY2xhaW1zIjp7IngtaGFzdXJhLWFsbG93ZWQtcm9sZXMiOlsibGluayJdLCJ4LWhhc3VyYS1kZWZhdWx0LXJvbGUiOiJsaW5rIiwieC1oYXN1cmEtdXNlci1pZCI6IjI2MiJ9LCJpYXQiOjE2NTYxMzYyMTl9.dmyWwtQu9GLdS7ClSLxcXgQiKxmaG-JPDjQVxRXOpxs',
+});
 const unloginedDeep = new DeepClient({ apolloClient });
 const guest = await unloginedDeep.guest();
 const guestDeep = new DeepClient({ deep: unloginedDeep, ...guest });
