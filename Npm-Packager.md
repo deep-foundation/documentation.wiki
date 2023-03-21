@@ -1,5 +1,5 @@
 # FAQ
-## How to specify package dependencies
+## How to specify package dependencies ?
 Now there is only one way to establish a dependency on another package.
 Let's use link notation for the example. Let 0 be the absence of a link to another link.
 ```
