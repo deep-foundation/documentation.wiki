@@ -1,0 +1,59 @@
+# Deeplinks
+```ts
+const syncTextFileTypeLinkId = await deep.id("@deep-foundation/core", "SyncTextFile")
+const containTypeLinkId = await deep.id("@deep-foundation/core", "Contain")
+const supportsJsLinkId = await deep.id("@deep-foundation/core", "dockerSupportsJs" /* | "plv8SupportsJs" */ )
+const handlerTypeLinkId = await deep.id("@deep-foundation/core", "Handler")
+const handleOperationLinkId = await deep.id("@deep-foundation/core", "HandleInsert" /* | HandleUpdate | HandleDelete */);
+const reservedIds = await deep.reserve(2);
+
+const syncTextFileInsertData: MutationInputLink = {
+  id: reservedIds.pop(),
+  type_id: syncTextFileTypeLinkId,
+  string: {
+    data: {
+      value: fs.readFileSync(path.join(__dirname, 'notifyInsertHandler.js'), { encoding: 'utf-8' }); // Handler file must contain async function like this: async ({deep, data: {oldLink, newLink, triggeredByLinkId}}) => {}
+    },
+  },
+  in: {
+    data: {
+      type_id: containTypeLinkId,
+      from_id: packageLinkId,
+      string: { data: { value: "MyInsertHandlerCode" } },
+    }
+  }
+}
+
+const handlerInsertData: MutationInputLink = {
+	id: reservedIds.pop(),
+  type_id: handlerTypeLinkId,
+  from_id: supportsJsLinkId,
+  to_id: syncTextFileInsertData.id,
+  in: {
+    data: {
+      type_id: containTypeLinkId,
+      from_id: packageLinkId,
+      string: { data: { value: "MyInsertHandler" } },
+    }
+  }
+};
+
+const handleOperationData: MutationInputLink = {
+  type_id: handleOperationLinkId,
+  from_id: triggerTypeLinkId,
+  to_id: handlerInsertData,
+  in: {
+    data: {
+      type_id: containTypeLinkId,
+      from_id: packageLinkId,
+      string: { data: { value: "HandleOperation" } },
+    }
+  }
+}
+
+await deep.insert([
+  syncTextFileInsertData,
+  handlerInsertData,
+  handleOperationData
+])
+```
