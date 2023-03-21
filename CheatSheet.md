@@ -60,3 +60,8 @@ await deep.insert([
   handleOperationData
 ])
 ```
+
+### Questions
+#### Why do we use fs.readFile instead of importing?
+If you import your handler function it will be bundled and handler code inside deep will not be human readable
+If you put your handler code inside ` ` you will not be able to use ` inside handler code or you will have to escape that.
