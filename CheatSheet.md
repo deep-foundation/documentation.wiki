@@ -1,3 +1,15 @@
+# Dev
+
+## Hard Cleaning (?????)
+```
+npm run gitpod-unmigrate; npm run docker-clear; npm run rm-migrates; npm run gitpod-engine; npm run gitpod-migrate;
+```
+
+## Remigrate
+```
+npm run gitpod-unmigrate && npm run gitpod-migrate
+```
+
 # Deeplinks
 
 ## Get contain link which points to link
