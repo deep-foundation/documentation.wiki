@@ -365,6 +365,8 @@ await deep.insert([
   handleOperationData
 ])
 ```
+![image](https://user-images.githubusercontent.com/66206278/226910797-c21a577e-6ec4-4af8-96c9-d0936cc75594.png)
+
 
 ### Questions
 #### Why do we use fs.readFile instead of importing?
