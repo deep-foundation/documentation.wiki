@@ -3,7 +3,7 @@
 ## Set NEXT_PUBLIC_GQL_PATH env in Gitpod
 ```
 GQL_URL=$(gp url 3006)
-export NEXT_PUBLIC_GQL_PATH="${GQL_URL#*://}/gql"
+export GQL_URL_WITHOUT_PROTOCOL="${GQL_URL#*://}/gql"
 ```
 
 ## Update
