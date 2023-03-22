@@ -112,8 +112,8 @@ await deep.login({
 
 ## Initialize JS deep client
 ```ts
-const graphQlPath: string = /* process.env.NEXT_PUBLIC_GQL_PATH */;
-const ssl: boolean = /* !!~process.env.NEXT_PUBLIC_GQL_PATH.indexOf('localhost') ? false : true */;
+const graphQlPath: string = /* process.env.GQL_URL_WITHOUT_PROTOCOL*/;
+const ssl: boolean = /* !!~process.env.GQL_URL_WITHOUT_PROTOCOL.indexOf('localhost') ? false : true */;
 const apolloClient = generateApolloClient({
   path: graphQlPath,
   ssl: ssl,
