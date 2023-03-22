@@ -112,6 +112,9 @@ await deep.login({
 
 ## Initialize JS deep client
 ```ts
+import { DeepClient } from "@deep-foundation/deeplinks/imports/client";
+import { generateApolloClient } from "@deep-foundation/hasura/client";
+
 const graphQlPath: string = /* process.env.GQL_URL_WITHOUT_PROTOCOL*/;
 const ssl: boolean = /* !!~process.env.GQL_URL_WITHOUT_PROTOCOL.indexOf('localhost') ? false : true */;
 const apolloClient = generateApolloClient({
