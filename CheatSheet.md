@@ -1,5 +1,3 @@
-
-***
 # Dev
 
 ## Set NEXT_PUBLIC_GQL_PATH env in Gitpod
