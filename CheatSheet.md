@@ -366,6 +366,14 @@ await deep.insert([
 ])
 ```
 
+![image](https://user-images.githubusercontent.com/66206278/226910797-c21a577e-6ec4-4af8-96c9-d0936cc75594.png)
+
+
+### Questions
+#### Why do we use fs.readFile instead of importing?
+If you import your handler function it will be bundled and handler code inside deep will not be human readable
+If you put your handler code inside ` ` you will not be able to use ` inside handler code or you will have to escape that.
+
 ## Insert route handler
 ```ts
 const port: number = ;
@@ -501,11 +509,3 @@ await deep.insert([
   portInsertData
 ]);
 ```
-
-![image](https://user-images.githubusercontent.com/66206278/226910797-c21a577e-6ec4-4af8-96c9-d0936cc75594.png)
-
-
-### Questions
-#### Why do we use fs.readFile instead of importing?
-If you import your handler function it will be bundled and handler code inside deep will not be human readable
-If you put your handler code inside ` ` you will not be able to use ` inside handler code or you will have to escape that.
