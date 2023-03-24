@@ -365,6 +365,143 @@ await deep.insert([
   handleOperationData
 ])
 ```
+
+## Insert route handler
+```ts
+const port: number = ;
+const route: string = ;
+const handlerCode: string = fs.readFileSync('./routeHandler.js', {encoding: 'utf-8'}); // // Handler file must contain async function like this: async ({req, res, next, deep}) => {}
+const ownerLinkId = deep.linkId;
+
+// Type IDs
+const portTypeLinkId = await deep.id('@deep-foundation/core', 'Port');
+const containTypeLinkId = await deep.id('@deep-foundation/core', 'Contain');
+const routerListeningLinkId = await deep.id('@deep-foundation/core', 'RouterListening');
+const routerTypeLinkId = await deep.id('@deep-foundation/core', 'Router');
+const routerStringUseLinkId = await deep.id('@deep-foundation/core', 'RouterStringUse');
+const routeTypeLinkId = await deep.id('@deep-foundation/core', 'Route');
+const handleRouteLinkId = await deep.id('@deep-foundation/core', 'HandleRoute');
+const handlerTypeLinkId = await deep.id('@deep-foundation/core', 'Handler');
+const supportsJsLinkId = await deep.id('@deep-foundation/core', 'dockerSupportsJs');
+const syncTextFileTypeLinkId = await deep.id('@deep-foundation/core', 'SyncTextFile');
+
+const reservedIds = await deep.reserve(1);
+
+const syncTextFileData: MutationInputLink = {
+  id: reservedIds.pop(),
+  type_id: syncTextFileTypeLinkId,
+  string: {
+    data: {
+      value: handlerCode
+    }
+  },
+  in: {
+    data: {
+      type_id: containTypeLinkId,
+      from_id: ownerLinkId
+    }
+  }
+};
+
+const handlerInsertData: MutationInputLink = {
+  id: reservedIds.pop(),
+  type_id: handlerTypeLinkId,
+  from_id: supportsJsLinkId,
+  to_id: syncTextFileData.id,
+  in: {
+    data: {
+      type_id: containTypeLinkId,
+      from_id: ownerLinkId
+    }
+  }
+};
+
+const routeInsertData: MutationInputLink = {
+  id: reservedIds.pop(),
+  type_id: routeTypeLinkId,
+  in: {
+    data: {
+      type_id: containTypeLinkId,
+      from_id: ownerLinkId
+    }
+  },
+};
+
+const routerInsertData: MutationInputLink = {
+  type_id: routerTypeLinkId,
+  in: {
+    data: {
+      type_id: containTypeLinkId,
+      from_id: ownerLinkId
+    }
+  },
+};
+
+const portInsertData: MutationInputLink = {
+  id: reservedIds.pop(),
+  type_id: portTypeLinkId,
+  number: { data: { value: port } },
+  in: {
+    data: {
+      type_id: containTypeLinkId,
+      from_id: ownerLinkId
+    }
+  },
+};
+
+const routerStringUseData: MutationInputLink = {
+  type_id: routerStringUseLinkId,
+  from: routeInsertData.id,
+  to_id: routerInsertData.id,
+  string: {
+    data: {
+      value: route
+    }
+  },
+  in: {
+    data: {
+      type_id: containTypeLinkId,
+      from_id: ownerLinkId
+    }
+  },
+};
+
+const routerListeningInsertData: MutationInputLink = {
+  type_id: routerListeningLinkId,
+  in: {
+    data: {
+      type_id: containTypeLinkId,
+      from_id: ownerLinkId
+    }
+  },
+  from: { data: routerInsertData },
+  to_id: portInsertData.id
+};
+
+const handleRouteInsertData: MutationInputLink = {
+  type_id: handleRouteLinkId,
+  from_id: routeInsertData.id,
+  to_id: handlerInsertData.id,
+  in: {
+    data: {
+      type_id: containTypeLinkId,
+      from_id: ownerLinkId
+    }
+  },
+};
+
+await deep.insert([
+  syncTextFileData,
+  handlerInsertData,
+  handleRouteInsertData,
+  routeInsertData,
+  routerStringUseData,
+  routerInsertData,
+  routerListeningInsertData,
+  portInsertData
+]);
+```
+
 ![image](https://user-images.githubusercontent.com/66206278/226910797-c21a577e-6ec4-4af8-96c9-d0936cc75594.png)
 
 
