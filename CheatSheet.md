@@ -261,7 +261,7 @@ await deep.delete(containLinksWhereTypeOfToLinkDoesNotExist.map(link => link.id)
 ```
 
 
-## Delete link-instances from specific package
+## Delete link-instances from specific package contained in deep.linkId
 ```ts
 const PACKAGE_NAME = "@deep-foundation/device";
 
@@ -271,6 +271,7 @@ await deep.delete({
         type_id: {
           _id: ["@deep-foundation/core", "Contain"]
         },
+        from_id: deep.linkId,
         to: {
           type: {
             in: {
