@@ -184,7 +184,7 @@ await deep.insert(
 }
 ```
 
-## Delete links contained in package and links-instances of types from package
+## Delete package and instances of package links
 ```ts
 const packageName = "@deep-foundation/action-sheet";
 
