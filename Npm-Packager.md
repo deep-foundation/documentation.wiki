@@ -29,5 +29,3 @@ If you use those packages in the handler which are not dependent on `package2` t
 And the question is this - do you already have a situation that falls under the problem or not?
 
 And yes, all this time you have been using `@deep-foundation/core` package exactly as a dependency, it is exactly the same package as any other, the only difference is that it is installed immediately in Deep migrations, that is even before it is first run.
-
-Translated with www.DeepL.com/Translator (free version)
