@@ -144,6 +144,17 @@ await deep.insert(
 );
 ```
 
+## Query package link
+```ts
+{
+  "id": {
+    "_id": [
+      "@deep-foundation/core"
+    ]
+  }
+}
+```
+
 ## Query links up to a tree and link
 ```ts
 {
