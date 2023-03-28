@@ -155,6 +155,20 @@ await deep.insert(
 }
 ```
 
+## Query package links
+{
+  up: {
+    parent: {
+      id: {
+        _id: ["@freephoenix888/boolean"]
+      }
+    },
+    tree_id: {
+      _id: ["@deep-foundation/core", "containTree"]
+    }
+  }
+}
+
 ## Query links up to a tree and link
 ```ts
 {
