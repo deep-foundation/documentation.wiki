@@ -39,6 +39,54 @@ cd packages/deeplinks && npm run snapshot:create && cd ../..;
 cd packages/deeplinks && npm run snapshot:last && cd ../..;
 ```
 
+## Publish package
+```ts
+const packageNamespaceTypeLinkId = await deep.id("@deep-foundation/npm-packager", "PackageNamespace");
+const packageQueryTypeLinkId = await deep.id("@deep-foundation/npm-packager", "PackageQuery");
+const packageVersionTypeLinkId = await deep.id("@deep-foundation/npm-packager", "PackageVersion");
+const publishTypeLinkId = await deep.id("@deep-foundation/npm-packager", "Publish");
+const packageNamespace = ;
+const packageVersion = ;
+const packageLinkId = ;
+
+const reservedIds = await deep.reserve(2);
+const packageNamespaceInsertData = {
+  id: reservedIds.pop(),
+  type_id: packageNamespaceTypeLinkId,
+  string: {
+    data: {
+      value: packageNamespace
+    }
+  }
+};
+const packageQueryInsertData = {
+  id: reservedIds.pop(),
+  type_id: packageQueryTypeLinkId,
+  string: {
+    data: {
+      value: packageNamespace
+    }
+  }
+};
+const packageVersionInsertData = {
+  type_id: packageVersionTypeLinkId,
+  string: {
+    data: {
+      value: packageVersion
+    }
+  }
+}
+const publishInsertData = {
+  type_id: publishTypeLinkId,
+  from_id: packageLinkId,
+  to_id: packageQueryInsertData.id
+}
+await deep.insert([
+  packageNamespaceInsertData, packageQueryInsertData, packageVersionInsertData, publishInsertData
+])
+```
+
+
 ## Get contain link which points to link
 ```ts
 const linkId = ;
