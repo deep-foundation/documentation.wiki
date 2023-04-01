@@ -39,6 +39,21 @@ cd packages/deeplinks && npm run snapshot:create && cd ../..;
 cd packages/deeplinks && npm run snapshot:last && cd ../..;
 ```
 
+## Give package permission to admin and other packager
+```ts
+const joinTypeLinkId = await deep.id("@deep-foundation/core", "Join");
+await deep.insert([
+  {
+    type_id: joinTypeLinkId,
+    to_id: await deep.id('deep', 'users', 'packages'),
+  },
+  {
+    type_id: joinTypeLinkId,
+    to_id: await deep.id('deep', 'admin'),
+  },
+])
+```
+
 ## Publish package
 ```ts
 const packageNamespaceTypeLinkId = await deep.id("@deep-foundation/npm-packager", "PackageNamespace");
