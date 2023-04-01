@@ -1,5 +1,5 @@
 Welcome to the Documentation wiki!
-# First steps
+# First Steps
 
 ## What you will learn in `First steps` part
 - Insert links
@@ -47,4 +47,11 @@ You have completed `First steps` and now you can
 
 # Your first package
 ## Insert package link
-You have learned how to insert links in the [First steps](#headers)  
+You have learned how to insert links in the [First steps](#first-steps). Feel free to refresh your memory by re-reading it again, it is not scary, our mind is not ideal!
+## Switch to package space
+You see links contained in the space. When you insert links they are contained in the space. We are going to see and contain new links in your new package so we have to switch to its space
+Press right mouse button on the package link and press `space` in the context menu
+## Insert type
+Do you remember `query` and `active` links? They are links of type `Type` that is contained in the `@deep-foundation/core` and they by the way contained in the same package. Let us create our own type! 🔨
+Note: when we were inserting `query` and `active` links types of those links were `Query` and `Active` types that are contained in the `@deep-foundation/core` package. Do not be scared! Types are links too and you use can use links as type, from, to for another link.
+Insert
