@@ -54,4 +54,4 @@ Press right mouse button on the package link and press `space` in the context me
 ## Insert type
 Do you remember `query` and `active` links? They are links of type `Type` that is contained in the `@deep-foundation/core` and they by the way contained in the same package. Let us create our own type! 🔨
 Note: when we were inserting `query` and `active` links types of those links were `Query` and `Active` types that are contained in the `@deep-foundation/core` package. Do not be scared! Types are links too and you use can use links as type, from, to for another link.
-Insert
+Insert `Type` link by using right mouse button and insertion window. If you have forgot how to do that refresh your memory by reading [Insert query step](#insert-query)
