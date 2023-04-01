@@ -18,8 +18,11 @@ Press right mouse button on query link and choose editor from the context menu.
 Query all the users
 ```
 {
-  type_id:
+  type_id: {
+    _id: ["@deep-foundation/core", "User"]
+  }
 }
 ```
+Literally this query selects all links where type link is contained as "User" in "@deep-foundation/core" space
 
 TODO...
