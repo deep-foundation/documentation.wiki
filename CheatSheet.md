@@ -45,10 +45,12 @@ const joinTypeLinkId = await deep.id("@deep-foundation/core", "Join");
 await deep.insert([
   {
     type_id: joinTypeLinkId,
+    from_id: packageLinkId,
     to_id: await deep.id('deep', 'users', 'packages'),
   },
   {
     type_id: joinTypeLinkId,
+    from_id: packageLinkId,
     to_id: await deep.id('deep', 'admin'),
   },
 ])
