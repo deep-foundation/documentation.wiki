@@ -20,7 +20,7 @@ Note: For local deep it is localhost:3007, in gitpod you can see ports on the po
 By default you see links contained in your space, you can see more by using queries.  
 ### Insert query
 Press right mouse button and choose `insert` in context menu - insertion window will appear. Write `query` in search panel located in insertion window and choose list view by using one of the two buttons on the top-right corner of the insertion window and then choose query link and create it by using mark button near to the bottom-right corner.
-### Edit query
+### Edit value of `Query` link
 Press right mouse button on query link and choose editor from the context menu.
 Query all the users. Literally we are going to query all links where type link is contained as `User` in `@deep-foundation/core` space
 ```
@@ -52,6 +52,12 @@ You have learned how to insert links in the [First steps](#first-steps). Feel fr
 You see links contained in the space. When you insert links they are contained in the space. We are going to see and contain new links in your new package so we have to switch to its space
 Press right mouse button on the package link and press `space` in the context menu
 ## Insert type
-Do you remember `query` and `active` links? They are links of type `Type` that is contained in the `@deep-foundation/core` and they by the way contained in the same package. Let us create our own type! 🔨
-Note: when we were inserting `query` and `active` links types of those links were `Query` and `Active` types that are contained in the `@deep-foundation/core` package. Do not be scared! Types are links too and you use can use links as type, from, to for another link.
-Insert `Type` link by using right mouse button and insertion window. If you have forgot how to do that refresh your memory by reading [Insert query step](#insert-query)
+Do you remember `query` and `active` links? They are links of type `Type` that is contained in the `@deep-foundation/core` and they by the way contained in the same package. Let us create our own type! 🔨  
+Note: when we were inserting `query` and `active` links types of those links were `Query` and `Active` types that are contained in the `@deep-foundation/core` package. Do not be scared! Types are links too and you use can use links as type, from, to for another link.  
+Insert `Type` link by using right mouse button and insertion window. If you have forgot how to do that refresh your memory by reading [Insert query step](#insert-query)  
+## Choose how your package relate to your type
+Edit value of the `Contain` link which points from your package to the `Type` link
+In short - to give a name to your type - you have edit `Contain` link which goes from your Package link to the Type link
+In detail - `Query` link contained in the `@deep-foundation/core` package is just a `Type` link. A "meaning" is in the string value of the `Contain` link that points from the package to the type with specific string value.  
+Literally we say our package treats this type as ...
+
