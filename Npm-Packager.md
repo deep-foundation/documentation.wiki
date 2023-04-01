@@ -1,4 +1,10 @@
 # FAQ
+## How to publish a package?
+1. Create PackageNamespace with string value that represents the package name
+2. Create PackageVersion from PackageNamespace to Package with string value that represents the package version
+3. Create Publish from Package to PackageQuery
+
+
 ## How to specify package dependencies ?
 Now there is only one way to establish a dependency on another package.
 Let's use link notation for the example. Let 0 be the absence of a link to another link.
