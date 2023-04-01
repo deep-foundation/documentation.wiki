@@ -1,21 +1,28 @@
 Welcome to the Documentation wiki!
-# Prereqisitions
+# First steps
 
-## 1. Launch deep
+## What you will learn in `First steps` part
+- Insert links
+- Edit links
+- Query links
+- Login
+
+## Launch deep
+Choose one of the variants. Right now we recommend you to use gitpod
  - [gitpod](https://gitpod.io/#https://github.com/deep-foundation/dev) 
  - Local. [instruction](https://github.com/deep-foundation/dev)
 
-## 2.Open deepcase (Deep Graphical user interface)  
+## Open deepcase (Deep Graphical user interface)  
 Deepcase is located on 3007 port. 
 Note: For local deep it is localhost:3007, in gitpod you can see ports on the ports panel
 
-## 3. Query links to see them.  
-**By default you see links contained in your space, you can query links to see more.**  
-### 1. Insert query
+## Query links to see them.  
+By default you see links contained in your space, you can see more by using queries.  
+### Insert query
 Press right mouse button and choose `insert` in context menu - insertion window will appear. Write `query` in search panel located in insertion window and choose list view by using one of the two buttons on the top-right corner of the insertion window and then choose query link and create it by using mark button near to the bottom-right corner.
-### 2. Edit query
+### Edit query
 Press right mouse button on query link and choose editor from the context menu.
-Query all the users
+Query all the users. Literally we are going to query all links where type link is contained as `User` in `@deep-foundation/core` space
 ```
 {
   type_id: {
@@ -23,6 +30,21 @@ Query all the users
   }
 }
 ```
-Literally this query selects all links where type link is contained as "User" in "@deep-foundation/core" space
 
-TODO...
+### Make query active
+Press right mouse button and choose `insert` in context menu - insertion window will appear. Write `active` in search panel located in insertion window and choose list view by using one of the two buttons on the top-right corner of the insertion window and then choose active link and create it by using mark button near to the bottom-right corner.
+## See all users
+## Find user with name "admin"
+## Login as admin
+Press right mouse button on the user with name `admin` and press on the `login` button in context menu
+## See that you are authenticated as admin user and see admin space (space link + links contained in the space)
+Congratulations! 🎉🎉🎉  
+You have completed `First steps` and now you can
+- Insert links
+- Edit links
+- Query links
+- Login
+
+# Your first package
+## Insert package link
+You have learned how to insert links in the [First steps](#headers)  
