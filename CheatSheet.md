@@ -600,3 +600,31 @@ await deep.insert([
   portInsertData
 ]);
 ```
+
+# Other
+## Sample typescript application with initialized deepclient
+```ts
+import { DeepClient } from "@deep-foundation/deeplinks/imports/client";
+import { generateApolloClient } from '@deep-foundation/hasura/client';
+import * as dotenv from 'dotenv';
+dotenv.config();
+
+async function installPackage() {
+  const apolloClient = generateApolloClient({
+    path: process.env.NEXT_PUBLIC_GQL_PATH || '', // <<= HERE PATH TO UPDATE
+    ssl: !!~process.env.NEXT_PUBLIC_GQL_PATH.indexOf('localhost')
+      ? false
+      : true,
+  });
+
+  const unloginedDeep = new DeepClient({ apolloClient });
+  const guest = await unloginedDeep.guest();
+  const guestDeep = new DeepClient({ deep: unloginedDeep, ...guest });
+  const admin = await guestDeep.login({
+    linkId: await guestDeep.id('deep', 'admin'),
+  });
+  const deep = new DeepClient({ deep: guestDeep, ...admin });
+}
+
+installPackage();
+```
