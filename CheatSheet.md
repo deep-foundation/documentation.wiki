@@ -1,3 +1,6 @@
+# Found a bug?
+Feel free to open issues
+
 # Dev
 
 ## Set NEXT_PUBLIC_GQL_PATH env in Gitpod
