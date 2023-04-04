@@ -213,6 +213,22 @@ await deep.insert(
 );
 ```
 
+## Query Publish links and result
+```ts
+{
+  up: {
+    tree_id: {
+      _id: ["@deep-foundation/core", "containTree"]
+    },
+    parent: {
+      type_id: {
+        _id: ["@deep-foundation/npm-packager", "Publish"]
+      }
+    }
+  }
+}
+```
+
 ## Query package link
 ```ts
 {
