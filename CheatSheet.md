@@ -12,6 +12,7 @@ export NEXT_PUBLIC_GQL_PATH="${NEXT_PUBLIC_GQL_PATH_WITH_PROTOCOL#*://}/gql"
 ## Update
 ```ts
 git pull --recurse-submodules &&
+npm install &&
 $(
 for directory in */ ; do
   cd ${directory}
