@@ -48,6 +48,8 @@ You have completed `First steps` and now you can
 # Your first package
 ## Insert package link
 You have learned how to insert links in the [First steps](#first-steps). Feel free to refresh your memory by re-reading it again, it is not scary, our mind is not ideal!
+## Set package name
+Edit value of Package link (not contain link) to set name of the package
 ## Switch to package space
 You see links contained in the space. When you insert links they are contained in the space. We are going to see and contain new links in your new package so we have to switch to its space
 Press right mouse button on the package link and press `space` in the context menu
@@ -55,9 +57,19 @@ Press right mouse button on the package link and press `space` in the context me
 Do you remember `query` and `active` links? They are links of type `Type` that is contained in the `@deep-foundation/core` and they by the way contained in the same package. Let us create our own type! 🔨  
 Note: when we were inserting `query` and `active` links types of those links were `Query` and `Active` types that are contained in the `@deep-foundation/core` package. Do not be scared! Types are links too and you use can use links as type, from, to for another link.  
 Insert `Type` link by using right mouse button and insertion window. If you have forgot how to do that refresh your memory by reading [Insert query step](#insert-query)  
-## Choose how your package relate to your type
+## Choose how your package treats your type
 Edit value of the `Contain` link which points from your package to the `Type` link
 In short - to give a name to your type - you have edit `Contain` link which goes from your Package link to the Type link
 In detail - `Query` link contained in the `@deep-foundation/core` package is just a `Type` link. A "meaning" is in the string value of the `Contain` link that points from the package to the type with specific string value.  
-Literally we say our package treats this type as ...
+Literally we say our package treats this type as ...(anything you have written in the value of the contain link)
+## Insert npm token
+- Go to the space of your user by clicking X near to the space button.  
+- Insert link Token from the `@deep-foundation/npm-packager` package (package name is written below type name)
+- Set your npm token as value of Token link
+## Publish your package
+- Press left mouse button on the Package link
+- Write package name and version in the appeared window
+- Click `publish` button
+## Look at your package on npm
+
 
