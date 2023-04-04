@@ -78,10 +78,16 @@ Literally we say our package treats this type as ...(anything you have written i
 #### SyncTextFile
 SyncTextFile contains code of handler. Each type of handler expects different types of code. For example supportsDockerJs handlers expect async arrow function inside your SyncTextFile while plv8SupportsJs expects arrow function
 #### Handler
-Handler is a link which points from `supports` link to SyncTextFile. 
+Handler points from `supports` link to SyncTextFile. 
 `Supports` links present which environment your code will be executed in
 ##### List of `support`:
 - `dockerSupportsJs`
 - `plv8SupportsJs`
 - TODO...
+#### Handle
+Handle points 
+from link-type which links-instances will trigger handler  
+to Handler  
+## Your first Insert/Update/Delete handler
+### Insert SyncTextFile
 
