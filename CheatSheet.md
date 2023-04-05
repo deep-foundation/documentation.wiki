@@ -346,29 +346,24 @@ await deep.delete({
 
 ## Delete contain links which `to` does not exist
 ```ts
-const containLinksWhereTypeOfToLinkDoesNotExist = [];
-const {
-    data: containLinks
-} = await deep.select({
+const {data: containLinks} = await deep.select({
     type_id: {
-        _id: ["@deep-foundation/core", "Contain"],
-    },
-    from_id: deep.linkId
-});
-for (const containLink of containLinks) {
-    const {
-        data: [{
-            type_id
-        }]
-    } = await deep.select(containLink.to_id);
-    const {
-        data
-    } = await deep.select(type_id);
-    if (data.length === 0) {
-        containLinksWhereTypeOfToLinkDoesNotExist.push(containLink)
+        _id: ["@deep-foundation/core", "Contain"]
+    }
+}, {returning: `${deep.selectReturning} to {${deep.selectReturning}}`})
+
+
+const containLinkIdsToDelete = [];
+for(const containLink of containLinks) {
+    if(!containLink.to){
+        containLinkIdsToDelete.push(containLink.id)
     }
 }
-await deep.delete(containLinksWhereTypeOfToLinkDoesNotExist.map(link => link.id))
+await deep.delete({
+    id: {
+        _in: containLinkIdsToDelete
+    }
+})
 ```
 
 
