@@ -72,6 +72,10 @@ Literally we say our package treats this type as ...(anything you have written i
 - Write package name and version in the appeared window
 - Click `publish` button
 ## Look at your package on npm
+## Delete your package from your deep
+Note that you should delete links by using `Delete down` button in the context menu on `Contain` links which points to the link you want to delete. If you just delete the link - contain link will not be deleted automatically (Maybe it should? 🤔 ). Delete down delete will delete all the links down to the Contain link through the `containTree`
+## Install it again
+Open packager window by using the button on the up-right corner and install your package
 
 # Handle events
 ## General Information
