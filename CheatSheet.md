@@ -413,7 +413,82 @@ await deep.delete({
 ```
 
 ## Insert handler
+### By Using Serial
+```ts
+const syncTextFileTypeLinkId = await deep.id("@deep-foundation/core", "SyncTextFile")
+const containTypeLinkId = await deep.id("@deep-foundation/core", "Contain")
+const supportsJsLinkId = await deep.id("@deep-foundation/core", "dockerSupportsJs" /* | "plv8SupportsJs" */ )
+const handlerTypeLinkId = await deep.id("@deep-foundation/core", "Handler")
+const handleOperationLinkId = await deep.id("@deep-foundation/core", "HandleInsert" /* | HandleUpdate | HandleDelete */);
+const triggerTypeLinkId = 22;
+const reservedIds = await deep.reserve(2);
+const syncTextFileLinkId = reservedIds.pop();
+const handlerLinkId = reservedIds.pop();
 
+await deep.serial({
+  operations: [
+    createSerialOperation({
+      table: 'links',
+      type: 'insert',
+      objects: 
+        {
+          id: syncTextFileLinkId,
+          type_id: syncTextFileTypeLinkId,
+          in: {
+            data: {
+              type_id: containTypeLinkId,
+              from_id: packageLinkId,
+              string: { data: { value: "MyInsertHandlerCode" } },
+            }
+          }
+        }
+    }),
+    createSerialOperation({
+      table: 'strings',
+      type: 'insert',
+      objects: {
+        link_id: syncTextFileLinkId,
+        value: fs.readFileSync(path.join(__dirname, 'handler.js'), { encoding: 'utf-8' }), // Handler file must contain async function like this: async ({deep, data: {oldLink, newLink, triggeredByLinkId}}) => {},
+      }
+    }),
+    createSerialOperation({
+      table: 'links',
+      type: 'insert',
+      objects: {
+        id: handlerLinkId,
+        type_id: handlerTypeLinkId,
+        from_id: supportsJsLinkId,
+        to_id: syncTextFileLinkId,
+        in: {
+          data: {
+            type_id: containTypeLinkId,
+            from_id: packageLinkId,
+            string: { data: { value: "MyInsertHandler" } },
+          }
+        }
+      }
+    }),
+    createSerialOperation({
+      table: 'links',
+      type: 'insert',
+      objects: {
+        type_id: handleOperationLinkId,
+        from_id: triggerTypeLinkId,
+        to_id: handlerLinkId,
+        in: {
+          data: {
+            type_id: containTypeLinkId,
+            from_id: packageLinkId,
+            string: { data: { value: "HandleOperation" } },
+          }
+        }
+      }
+    }),
+  ]
+})
+```
+
+### By Using Reserved ids + insert
 ```ts
 const syncTextFileTypeLinkId = await deep.id("@deep-foundation/core", "SyncTextFile")
 const containTypeLinkId = await deep.id("@deep-foundation/core", "Contain")
