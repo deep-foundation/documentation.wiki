@@ -558,6 +558,181 @@ If you import your handler function it will be bundled and handler code inside d
 If you put your handler code inside \` \` you will not be able to use ` inside handler code or you will have to escape that.
 
 ## Insert route handler
+### By using serial
+```ts
+const portTypeLinkId = await deep.id('@deep-foundation/core', 'Port');
+const containTypeLinkId = await deep.id('@deep-foundation/core', 'Contain');
+const routerListeningLinkId = await deep.id('@deep-foundation/core', 'RouterListening');
+const routerTypeLinkId = await deep.id('@deep-foundation/core', 'Router');
+const routerStringUseLinkId = await deep.id('@deep-foundation/core', 'RouterStringUse');
+const routeTypeLinkId = await deep.id('@deep-foundation/core', 'Route');
+const handleRouteLinkId = await deep.id('@deep-foundation/core', 'HandleRoute');
+const handlerTypeLinkId = await deep.id('@deep-foundation/core', 'Handler');
+const supportsJsLinkId = await deep.id('@deep-foundation/core', 'dockerSupportsJs');
+const syncTextFileTypeLinkId = await deep.id('@deep-foundation/core', 'SyncTextFile');
+
+const code = ; 
+const route = ;
+const port = ;
+const ownerLinkId = ;
+
+const reservedIds = await deep.reserve(6);
+
+const syncTextFileLinkId = reservedIds.pop();
+const handlerLinkId = reservedIds.pop();
+const routeLinkId = reservedIds.pop();
+const routerStringUseLinkId = reservedIds.pop();
+const routerLinkId = reservedIds.pop();
+const portLinkId = reservedIds.pop();
+
+await deep.serial({
+  operations: [
+    createSerialOperation({
+      table: 'links',
+      type: 'insert',
+      objects: {
+        id: syncTextFileLinkId,
+        type_id: syncTextFileTypeLinkId,
+        in: {
+          data: {
+            type_id: containTypeLinkId,
+            from_id: ownerLinkId
+          }
+        }
+      }
+    }),
+    createSerialOperation({
+      table: 'strings',
+      type: 'insert',
+      objects: {
+        link_id: syncTextFileLinkId,
+        value: code
+      }
+    }),
+    createSerialOperation({
+      table: 'links',
+      type: 'insert',
+      objects: {
+        id: handlerLinkId,
+        type_id: handlerTypeLinkId,
+        from_id: supportsJsLinkId,
+        to_id: syncTextFileLinkId,
+        in: {
+          data: {
+            type_id: containTypeLinkId,
+            from_id: ownerLinkId
+          }
+        }
+      }
+    }),
+    createSerialOperation({
+      table: 'links',
+      type: 'insert',
+      objects: {
+        id: routeLinkId,
+        type_id: routeTypeLinkId,
+        in: {
+          data: {
+            type_id: containTypeLinkId,
+            from_id: ownerLinkId
+          }
+        },
+      }
+    }),
+    createSerialOperation({
+      table: 'links',
+      type: 'insert',
+      objects: {
+        type_id: handleRouteLinkId,
+        from_id: routeLinkId,
+        to_id: handlerLinkId,
+        in: {
+          data: {
+            type_id: containTypeLinkId,
+            from_id: ownerLinkId
+          }
+        },
+      }
+    }),
+    createSerialOperation({
+      table: 'links',
+      type: 'insert',
+      objects: {
+        id: routerLinkId,
+        type_id: routerTypeLinkId,
+        in: {
+          data: {
+            type_id: containTypeLinkId,
+            from_id: ownerLinkId
+          }
+        },
+      }
+    }),
+    createSerialOperation({
+      table: 'links',
+      type: 'insert',
+      objects: {
+        id: routerStringUseLinkId,
+        type_id: routerStringUseTypeLinkId,
+        from: routeLinkId,
+        to_id: routerLinkId,
+        in: {
+          data: {
+            type_id: containTypeLinkId,
+            from_id: ownerLinkId
+          }
+        },
+      }
+    }),
+    createSerialOperation({
+      table: 'strings',
+      type: 'insert',
+      objects: {
+        link_id: routerStringUseLinkId,
+        value: route
+      }
+    }),
+    createSerialOperation({
+      table: 'links',
+      type: 'insert',
+      objects: {
+        id: portLinkId,
+        type_id: portTypeLinkId,
+        in: {
+          data: {
+            type_id: containTypeLinkId,
+            from_id: ownerLinkId
+          }
+        },
+      }
+    }),
+    createSerialOperation({
+      table: 'numbers',
+      type: 'insert',
+      objects: {
+        link_id: portLinkId,
+        value: port
+      }
+    }),
+    createSerialOperation({
+      table: 'links',
+      type: 'insert',
+      objects: {
+        type_id: routerListeningLinkId,
+        from_id: routerLinkId,
+        to_id: portLinkId,
+        in: {
+          data: {
+            type_id: containTypeLinkId,
+            from_id: ownerLinkId
+          }
+        },
+      }
+    }),
+  ]
+});
+```
+### By using insert
 ```ts
 const port: number = ;
 const route: string = ;
