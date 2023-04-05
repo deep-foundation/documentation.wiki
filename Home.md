@@ -1,6 +1,6 @@
 Welcome to the Documentation wiki!
 # Before you begin
-Do not just memorize this information. This is not a verse that you must tell to your teacher. This is a guide must help you to learn deep by doing
+Do not just memorize this information. This is not a verse that you must tell to your teacher. This is a guide that must help you to learn deep by doing
 # First Steps
 
 ## What you will learn in `First steps` part
