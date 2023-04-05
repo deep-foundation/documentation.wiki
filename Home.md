@@ -101,7 +101,7 @@ Set this as content of the SyncTextFile:
 ### Insert `Query`
 You have to see `docketSupportsJs` link therefore we need query
 Content of the Query:
-```json
+```js
 {
   id: {
     _id: ["@deep-foundation/core", "dockerSupportsJs"]
