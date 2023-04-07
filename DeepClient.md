@@ -35,5 +35,12 @@ await deep.serial({
 
 ```
 
+## What is `createSerialOperation` for?
+If we do not use `createSerialOperation` typescript unable to defer types by using your arguments because typescript is bad at deep structures 
+![image](https://user-images.githubusercontent.com/66206278/230575595-b5210c52-0777-43a1-8647-1c7fd8eb483d.png)
+![image](https://user-images.githubusercontent.com/66206278/230575755-0261289e-7239-4803-a687-7e8c20cf636a.png)
+
+
+
 ## How to use idLocal?
 By using idLocal you are able to get links-types from core package and links-types saved to your minilinks storage. To get a link-type from minilinks you have to save a package that contains the type-link, the contain link which points from the package link to your type-link, the type-link
