@@ -125,6 +125,6 @@ You have handler but it is not used yet. To handle  insertion of specific links 
 #### Insert link of type `Type`
 #### Give a name to your new link of type `Type` by editing `Contain`
 #### Insert Handle
-### Insert `YourTypeName`
+### Insert/Update/Delete link of type `YourTypeName`
 ### Enable promises by clicking on `promises` word on the top panel
 ### See result of your handler 
