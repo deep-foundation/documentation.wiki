@@ -128,3 +128,4 @@ You have handler but it is not used yet. To handle  insertion of specific links 
 ### Insert/Update/Delete link of type `YourTypeName`
 ### Enable promises by clicking on `promises` word on the top panel
 ### See result of your handler 
+After doing an operation which is handled by your handler you must see result of handler call as structure of links represented as `Then`, `Promise`, `Result`, (`Resolved` or `Rejected`),`PromiseResult`. Then link is linked to the link you have made operation on
