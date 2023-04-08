@@ -93,6 +93,10 @@ Handler points from `supports` link to SyncTextFile.
 Handle points 
 from link-type which links-instances will trigger handler  
 to Handler  
+#### Types of `Handle`'s
+- `HandleInsert`
+- `HandleUpdate`
+- `HandleDelete`
 ## Your first Insert/Update/Delete handler
 ### Insert `SyncTextFile`
 Set this as content of the SyncTextFile:
@@ -117,7 +121,7 @@ After making the query active you should see `dockerSupportsJs` link
 ### Insert `Handler`
 Insert Handler. It must poing from `dockerSupportsJs` to `SyncTextFile` as you can see on the deepcase's hint on the right-bottom corner
 ### Insert `Handle`
-You have handler but it is not used yet. To handle  insertion of specific links we must create Handle which points from your link to `Handler`
+You have handler but it is not used yet. To handle  insertion of specific links we must create Handle which points from your link to `Handler`. Now insert any type of `Handle` links
 #### Insert link of type `Type`
 #### Give a name to your new link of type `Type` by editing `Contain`
 #### Insert Handle
