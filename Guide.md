@@ -1,12 +1,7 @@
 # Before you begin
 Do not just memorize this information. This is not a verse that you must tell to your teacher. This is a guide that must help you to learn deep by doing
-# First Steps
 
-## What you will learn in `First steps` part
-- Insert links
-- Edit links
-- Query links
-- Login
+# First Steps
 
 ## Launch deep
 Choose one of the variants. Right now we recommend you to use gitpod
@@ -123,9 +118,14 @@ Insert Handler. It must poing from `dockerSupportsJs` to `SyncTextFile` as you c
 ### Insert `Handle`
 You have handler but it is not used yet. To handle  insertion of specific links we must create Handle which points from your link to `Handler`. Now insert any type of `Handle` links
 #### Insert link of type `Type`
+What is type? Links that you have met - `SyncTextFile`, `Query` are types and you create their instances
 #### Give a name to your new link of type `Type` by editing `Contain`
+Name for Type is used to find it by using `deep.id(ownerLinkId, containValue)` (for example `deep.id("@deep-foundation/core", "SyncTextFile")`)
 #### Insert Handle
+Insert HandleInsert/HandleUpdate/HandleDelete to handle specific operation on instances of your type
 ### Insert/Update/Delete link of type `YourTypeName`
+Do an operation to a link of your type. Insert it or update it or delete it whether what operation your handler is handling
 ### Enable promises by clicking on `promises` word on the top panel
+To see result of async handlers (`dockerSupportsJs` handlers are async) you should enable `promises` setting in deepcase to see handler results on specific link
 ### See result of your handler 
 After doing an operation which is handled by your handler you must see result of handler call as structure of links represented as `Then`, `Promise`, `Result`, (`Resolved` or `Rejected`),`PromiseResult`. Then link is linked to the link you have made operation on
