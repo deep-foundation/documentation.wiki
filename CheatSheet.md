@@ -54,44 +54,44 @@ const valueTypeLinkId = await deep.id("@deep-foundation/core", "Value");
 const typeTypeLinkId = await deep.id("@deep-foundation/core", "Type");
 
 const containInsertData = {
-   type_id: containTypeLinkId,
-   from_id: containerLinkId,
-   string: {
-      data: {
-         value: typeName
-      }
-   }
+  type_id: containTypeLinkId,
+  from_id: containerLinkId,
+  string: {
+    data: {
+      value: typeName
+    }
+  }
 };
 const typeOfValueInsertData = {
-   type_id: valueTypeLinkId,
-   to_id: await deep.id("@deep-foundation/core", typeOfValue.slice(0, 1).toUpperCase() + typeOfValue.slice(1))
+  type_id: valueTypeLinkId,
+  to_id: await deep.id("@deep-foundation/core", typeOfValue.slice(0, 1).toUpperCase() + typeOfValue.slice(1))
 }
 
 await deep.serial({
-   operations: [
-      {
-         table: 'links',
-         type: 'insert',
-         objects:
-            [
-               {
-                  type_id: typeTypeLinkId,
-                  from_id: await deep.id("@deep-foundation/core", "Any"),
-                  to_id: await deep.id("@deep-foundation/core", "Any"),
-                  in: {
-                     data: [
-                        containInsertData
-                     ]
-                  },
-                  out: {
-                     data: [
-                        typeOfValueInsertData
-                     ]
-                  }
-               }
-            ]
-      }
-   ]
+  operations: [
+    {
+      table: 'links',
+      type: 'insert',
+      objects:
+        [
+          {
+            type_id: typeTypeLinkId,
+            from_id: await deep.id("@deep-foundation/core", "Any"),
+            to_id: await deep.id("@deep-foundation/core", "Any"),
+            in: {
+              data: [
+                containInsertData
+              ]
+            },
+            out: {
+              data: [
+                typeOfValueInsertData
+              ]
+            }
+          }
+        ]
+    }
+  ]
 })
 ```
 
