@@ -43,6 +43,58 @@ cd packages/deeplinks && npm run snapshot:create && cd ../..;
 cd packages/deeplinks && npm run snapshot:last && cd ../..;
 ```
 
+## Create type
+```ts
+const typeName = ;
+const containerLinkId = ;
+const typeOfValue = /* 'string' | 'number' | 'object' */;
+
+const containTypeLinkId = await deep.id("@deep-foundation/core", "Contain");
+const valueTypeLinkId = await deep.id("@deep-foundation/core", "Value");
+const typeTypeLinkId = await deep.id("@deep-foundation/core", "Type");
+
+const containInsertData = {
+   type_id: containTypeLinkId,
+   from_id: containerLinkId,
+   string: {
+      data: {
+         value: typeName
+      }
+   }
+};
+const typeOfValueInsertData = {
+   type_id: valueTypeLinkId,
+   to_id: await deep.id("@deep-foundation/core", typeOfValue.slice(0, 1).toUpperCase() + typeOfValue.slice(1))
+}
+
+await deep.serial({
+   operations: [
+      {
+         table: 'links',
+         type: 'insert',
+         objects:
+            [
+               {
+                  type_id: typeTypeLinkId,
+                  from_id: await deep.id("@deep-foundation/core", "Any"),
+                  to_id: await deep.id("@deep-foundation/core", "Any"),
+                  in: {
+                     data: [
+                        containInsertData
+                     ]
+                  },
+                  out: {
+                     data: [
+                        typeOfValueInsertData
+                     ]
+                  }
+               }
+            ]
+      }
+   ]
+})
+```
+
 ## Give package permission to admin and other packager
 ```ts
 const joinTypeLinkId = await deep.id("@deep-foundation/core", "Join");
