@@ -129,3 +129,9 @@ Do an operation to a link of your type. Insert it or update it or delete it whet
 To see result of async handlers (`dockerSupportsJs` handlers are async) you should enable `promises` setting in deepcase to see handler results on specific link
 ### See result of your handler 
 After doing an operation which is handled by your handler you must see result of handler call as structure of links represented as `Then`, `Promise`, `Result`, (`Resolved` or `Rejected`),`PromiseResult`. Then link is linked to the link you have made operation on
+### Congratulation! 
+In this part of guide you have learned how to:
+- Create package
+- Create types
+- Create Insert/Update/Delete handlers
+- Publish package
