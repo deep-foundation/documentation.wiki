@@ -62,9 +62,23 @@ const containInsertData = {
     }
   }
 };
+
 const typeOfValueInsertData = {
-  type_id: valueTypeLinkId,
-  to_id: await deep.id("@deep-foundation/core", typeOfValue.slice(0, 1).toUpperCase() + typeOfValue.slice(1))
+   type_id: valueTypeLinkId,
+   to_id: await deep.id("@deep-foundation/core", typeOfValue.slice(0, 1).toUpperCase() + typeOfValue.slice(1)),
+   in: {
+      data: [
+         {
+            type_id: containTypeLinkId,
+            from_id: containerLinkId,
+            string: {
+               data: {
+                  value: `TypeOfValueOf${typeName}`
+               }
+            }
+         }
+      ]
+   }
 }
 
 await deep.serial({
