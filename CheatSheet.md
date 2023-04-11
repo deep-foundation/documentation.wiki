@@ -43,6 +43,38 @@ cd packages/deeplinks && npm run snapshot:create && cd ../..;
 cd packages/deeplinks && npm run snapshot:last && cd ../..;
 ```
 
+## Delete all Focus links in container
+```ts
+const containerLinkId = 1040;
+
+await deep.serial({
+   operations: [
+      {
+         type: 'delete',
+         table: 'links',
+         exp: {
+            up: {
+               tree_id: {
+                  _id: ['@deep-foundation/core', 'containTree']
+               },
+               parent: {
+                  from_id: containerLinkId,
+                  type_id: {
+                     _id: ['@deep-foundation/core', 'Contain']
+                  },
+                  to: {
+                     type_id: {
+                        _id: ['@deep-foundation/core', 'Focus']
+                     }
+                  }
+               }
+            }
+         }
+      }
+   ]
+})
+```
+
 ## Create type
 ```ts
 const typeName = ;
