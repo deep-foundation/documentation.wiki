@@ -49,7 +49,7 @@ await deep.serial({
   operations: [
     {
       table: 'links',
-      operation: 'insert',
+      type: 'insert',
       objects: [
         {
           from_id: deep.linkId,
@@ -57,7 +57,7 @@ await deep.serial({
           to_id: 1140,
           in: {
             data: {
-              type_id: await deep.id("@deep-platform/core", "Contain"),
+              type_id: await deep.id("@deep-foundation/core", "Contain"),
               from_id: deep.linkId
             }
           }
