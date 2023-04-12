@@ -102,40 +102,30 @@ await deep.serial({
 
 ## Create type
 ```ts
-const typeName = ;
-const containerLinkId = ;
-const typeOfValue = /* 'string' | 'number' | 'object' */;
-
 const containTypeLinkId = await deep.id("@deep-foundation/core", "Contain");
 const valueTypeLinkId = await deep.id("@deep-foundation/core", "Value");
 const typeTypeLinkId = await deep.id("@deep-foundation/core", "Type");
 
-const containInsertData = {
-  type_id: containTypeLinkId,
-  from_id: containerLinkId,
-  string: {
-    data: {
-      value: typeName
-    }
-  }
-};
+const typeName = ;
+const containerLinkId = ;
+const typeOfValue = /* 'string' | 'number' | 'object' */;
 
 const typeOfValueInsertData = {
-   type_id: valueTypeLinkId,
-   to_id: await deep.id("@deep-foundation/core", typeOfValue.slice(0, 1).toUpperCase() + typeOfValue.slice(1)),
-   in: {
-      data: [
-         {
-            type_id: containTypeLinkId,
-            from_id: containerLinkId,
-            string: {
-               data: {
-                  value: `TypeOfValueOf${typeName}`
-               }
-            }
-         }
-      ]
-   }
+  type_id: valueTypeLinkId,
+  to_id: await deep.id("@deep-foundation/core", typeOfValue.slice(0, 1).toUpperCase() + typeOfValue.slice(1)),
+  in: {
+    data: [
+      {
+        type_id: containTypeLinkId,
+        from_id: containerLinkId,
+        string: {
+          data: {
+            value: `TypeOfValueOf${typeName}`
+          }
+        }
+      }
+    ]
+  }
 }
 
 await deep.serial({
@@ -151,7 +141,15 @@ await deep.serial({
             to_id: await deep.id("@deep-foundation/core", "Any"),
             in: {
               data: [
-                containInsertData
+                {
+                  type_id: containTypeLinkId,
+                  from_id: containerLinkId,
+                  string: {
+                    data: {
+                      value: typeName
+                    }
+                  }
+                }
               ]
             },
             out: {
