@@ -53,15 +53,11 @@ await deep.serial({
       objects: [
         {
           from_id: deep.linkId,
-          type_id: {
-            _id: ["@freephoenix888/object-to-types-async-converter", "Convert"]
-          },
+          type_id: await deep.id("@freephoenix888/object-to-types-async-converter", "Convert"),
           to_id: 1140,
           in: {
             data: {
-              type_id: {
-                _id: ["@deep-platform/core", "Contain"]
-              },
+              type_id: await deep.id("@deep-platform/core", "Contain"),
               from_id: deep.linkId
             }
           }
