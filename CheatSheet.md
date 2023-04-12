@@ -516,16 +516,13 @@ await deep.delete({
 
 ## Delete link and contain link pointing to it
 ```ts
-const toLinkData = ;
-const containerLinkId = ;
-
 await deep.delete({
   up: {
     tree_id: {_eq: await deep.id("@deep-foundation/core", "containTree")},
     parent: {
       type_id: { _id: ["@deep-foundation/core", "Contain"] },
       to: ,
-      from_id: containerLinkId
+      from_id: ,
     }
   }
 })
