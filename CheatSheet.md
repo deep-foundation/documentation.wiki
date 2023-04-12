@@ -43,6 +43,35 @@ cd packages/deeplinks && npm run snapshot:create && cd ../..;
 cd packages/deeplinks && npm run snapshot:last && cd ../..;
 ```
 
+## Insert link and contain it
+```ts
+await deep.serial({
+  operations: [
+    {
+      table: 'links',
+      operation: 'insert',
+      objects: [
+        {
+          from_id: deep.linkId,
+          type_id: {
+            _id: ["@freephoenix888/object-to-types-async-converter", "Convert"]
+          },
+          to_id: 1140,
+          in: {
+            data: {
+              type_id: {
+                _id: ["@deep-platform/core", "Contain"]
+              },
+              from_id: deep.linkId
+            }
+          }
+        }
+      ]
+    }
+  ]
+})
+```
+
 ## Delete all Focus links in container
 ```ts
 const containerLinkId = 1040;
