@@ -422,6 +422,12 @@ const packageName = "@deep-foundation/action-sheet";
 
 await deep.delete({
     up: {
+        "tree_id": {
+          "_id": [
+            "@deep-foundation/core",
+            "containTree"
+          ]
+        },
       parent: {
         type_id: {
           _id: ["@deep-foundation/core", "Contain"]
