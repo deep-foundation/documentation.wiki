@@ -1,5 +1,6 @@
 # FAQ
-
+# My package unable to find link even if it exists
+Make sure that your package have right permissions
 ## How to do insert+update+delete in one network request?
 ```ts
 await deep.serial({
