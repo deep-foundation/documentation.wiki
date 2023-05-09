@@ -42,6 +42,38 @@ cd packages/deeplinks && npm run snapshot:create && cd ../..;
 ```
 cd packages/deeplinks && npm run snapshot:last && cd ../..;
 ```
+## Delete links created after MigrationEnd && contained in container && not packages
+```ts
+const containerLinkId = ;
+
+const { data: [migrationsEndLink] } = await deep.select({
+   type_id: {
+      _id: ["@deep-foundation/core", "MigrationsEnd"]
+   }
+})
+
+await deep.delete({
+   up: {
+      tree_id: {
+         _eq: await deep.id("@deep-foundation/core", "containTree")
+      },
+      parent: {
+         id: {
+            _gt: migrationsEndLink.id,
+         },
+         type_id: await deep.id("@deep-foundation/core", "Contain"),
+         from_id: containerLinkId,
+         _not: {
+            to: {
+               type_id: {
+                  _id: ["@deep-foundation/core", "Package"]
+               }
+            }
+         }
+      }
+   }
+})
+```
 
 ## Delete links created after MigrationEnd contained in container
 ```ts
