@@ -63,7 +63,7 @@ await deep.delete({
                },
                {
                   type_id: {
-                     _id: ['@deep-foundation/npm-packager', 'PackageQuery']
+                     _id: ['@deep-foundation/core', 'PackageQuery']
                   }
                }
             ]
