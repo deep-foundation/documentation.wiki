@@ -43,7 +43,7 @@ cd packages/deeplinks && npm run snapshot:create && cd ../..;
 cd packages/deeplinks && npm run snapshot:last && cd ../..;
 ```
 
-## Delete PackageQuery and Install links in a container
+## Delete PackageQuery and Install links
 ```ts
 await deep.delete({
    up: {
