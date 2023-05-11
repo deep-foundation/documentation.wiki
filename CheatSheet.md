@@ -42,6 +42,37 @@ cd packages/deeplinks && npm run snapshot:create && cd ../..;
 ```
 cd packages/deeplinks && npm run snapshot:last && cd ../..;
 ```
+
+## Delete PackageQuery and Install links in a container
+```ts
+await deep.delete({
+   up: {
+      tree_id: {
+         _id: ['@deep-foundation/core', 'containTree']
+      },
+      parent: {
+         type_id: {
+            _id: ['@deep-foundation/core', 'Contain']
+         },
+         to: {
+            _or: [
+               {
+                  type_id: {
+                     _id: ['@deep-foundation/npm-packager', 'Install']
+                  }
+               },
+               {
+                  type_id: {
+                     _id: ['@deep-foundation/npm-packager', 'PackageQuery']
+                  }
+               }
+            ]
+         }
+      }
+   }
+})
+```
+
 ## Delete links created after MigrationEnd && contained in container && not packages
 ```ts
 const containerLinkId = ;
