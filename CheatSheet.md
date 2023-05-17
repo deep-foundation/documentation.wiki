@@ -44,6 +44,7 @@ cd packages/deeplinks && npm run snapshot:last && cd ../..;
 ```
 
 ## Delete PackageQuery and Install links
+DO NOT USE THIS! I have found out that it also deletes the packages that was installed by using install links
 ```ts
 await deep.delete({
    up: {
