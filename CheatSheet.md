@@ -43,6 +43,26 @@ cd packages/deeplinks && npm run snapshot:create && cd ../..;
 cd packages/deeplinks && npm run snapshot:last && cd ../..;
 ```
 
+## Delete down to Contain links by containTree in containerLinkid
+```ts
+const containerLinkId = ;
+
+await deep.delete({
+  up: {
+    tree_id: {
+      _id: ['@deep-foundation/core', 'containTree'],
+    },
+    parent: {
+      type_id: {
+        _id: ['@deep-foundation/core', 'Contain'],
+      },
+      from_id: containerLinkId,
+    },
+  },
+});
+```
+
+
 ## Delete PackageQuery and Install links
 DO NOT USE THIS! I have found out that it also deletes the packages that was installed by using install links
 ```ts
