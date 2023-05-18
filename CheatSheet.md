@@ -43,6 +43,28 @@ cd packages/deeplinks && npm run snapshot:create && cd ../..;
 cd packages/deeplinks && npm run snapshot:last && cd ../..;
 ```
 
+## Delete contains which point to PackageQuery/Install links
+```ts
+await deep.delete({
+  type_id: {
+      _id: ["@deep-foundation/core", "Contain"]
+  },
+  to: {
+      _or: [
+        {
+          type_id: {
+            _id: ["@deep-foundation/core", "PackageQuery"]
+          }
+        },
+        {
+          type_id: {
+            _id: ["@deep-foundation/npm-packager", "Install"]
+          }
+        }
+      ]
+  }
+})```
+
 ## Delete down to Contain links by containTree in containerLinkid
 ```ts
 const containerLinkId = ;
