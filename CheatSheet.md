@@ -312,7 +312,7 @@ await deep.serial({
 })
 ```
 
-## Give package permission to admin and other packager
+## Give admin and other packages permissions to package
 ```ts
 const joinTypeLinkId = await deep.id("@deep-foundation/core", "Join");
 const packageLinkId = ;
