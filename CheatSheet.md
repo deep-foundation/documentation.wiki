@@ -511,6 +511,7 @@ await deep.insert(
 ```
 
 ## Query package links
+```
 {
   up: {
     parent: {
@@ -523,6 +524,7 @@ await deep.insert(
     }
   }
 }
+```
 
 ## Query links up to a tree and link
 ```ts
