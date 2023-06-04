@@ -37,9 +37,13 @@ await deep.serial({
 ```
 
 ## What is `createSerialOperation` for?
-If we do not use `createSerialOperation` typescript unable to defer types by using your arguments because typescript is bad at deep structures 
-![image](https://user-images.githubusercontent.com/66206278/230575595-b5210c52-0777-43a1-8647-1c7fd8eb483d.png)
-![image](https://user-images.githubusercontent.com/66206278/230575755-0261289e-7239-4803-a687-7e8c20cf636a.png)
+With createSerialOperations you get the fields you need, depending on the selected table and operation, and when you don't use createSerialOperations you will see all the possible fields, even if you don't need them at all for your operation
+If we do not use `createSerialOperation` typescript unable to defer types by using your arguments because typescript is bad at deep structures  
+Without:  
+![image](https://user-images.githubusercontent.com/66206278/230575755-0261289e-7239-4803-a687-7e8c20cf636a.png)  
+With:  
+![image](https://user-images.githubusercontent.com/66206278/230575595-b5210c52-0777-43a1-8647-1c7fd8eb483d.png)   
+
 
 
 
