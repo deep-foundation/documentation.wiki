@@ -27,6 +27,7 @@ npm run gitpod-unmigrate; npm run docker-clear; npm run rm-migrates; npm run git
 ```
 
 ## Remigrate
+Note: do it when deep is running
 ```
 npm run gitpod-remigrate
 ```
