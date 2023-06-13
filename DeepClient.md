@@ -31,6 +31,14 @@ await deep.serial({
         id: linkId,
       },
     }),
+    createSerialOperation({
+      table: 'strings',
+      type: 'insert',
+      objects: {
+        link_id,
+        value,
+      },
+    }),
   ],
 });
 
