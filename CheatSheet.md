@@ -313,6 +313,17 @@ await deep.serial({
 })
 ```
 
+## Give admin permissions to all packages
+```ts
+await deep.insert([
+  {
+    type_id: await deep.id("@deep-foundation/core", "Join"),
+    from_id: await deep.id('deep', 'users', 'packages'),
+    to_id: await deep.id('deep', 'admin'),
+  },
+])
+```
+
 ## Give (admin permissions) to all packages
 ```ts
 const joinTypeLinkId = await deep.id("@deep-foundation/core", "Join");
