@@ -64,7 +64,8 @@ await deep.delete({
         }
       ]
   }
-})```
+})
+```
 
 ## Delete down to Contain links by containTree in containerLinkid
 ```ts
