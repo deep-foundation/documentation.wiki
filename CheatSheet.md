@@ -1169,8 +1169,8 @@ await deep.insert([
 # Other
 ## Sample typescript application with initialized deepclient
 ```ts
-import { DeepClient } from "@deep-foundation/deeplinks/imports/client";
-import { generateApolloClient } from '@deep-foundation/hasura/client';
+import { DeepClient } from "@deep-foundation/deeplinks/imports/client.js";
+import { generateApolloClient } from '@deep-foundation/hasura/client.js';
 import * as dotenv from 'dotenv';
 dotenv.config();
 
