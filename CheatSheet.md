@@ -44,6 +44,18 @@ cd packages/deeplinks && npm run snapshot:create && cd ../..;
 cd packages/deeplinks && npm run snapshot:last && cd ../..;
 ```
 
+## Simple Client Handler
+```
+async ({ deep, require }) => {
+  const React = require('react');
+  const { Text } = require('@chakra-ui/react');
+
+  return ({ fillSize, style, link }) => {
+    return UI for {link.id} goes here.;
+  }
+}
+```
+
 ## Delete contains which point to PackageQuery/Install links
 ```ts
 await deep.delete({
