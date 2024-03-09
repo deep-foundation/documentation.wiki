@@ -48,10 +48,20 @@ cd packages/deeplinks && npm run snapshot:last && cd ../..;
 ```
 async ({ deep, require }) => {
   const React = require('react');
-  const { Text } = require('@chakra-ui/react');
+  const { Box } = require('@chakra-ui/react');
 
   return ({ fillSize, style, link }) => {
-    return UI for {link.id} goes here.;
+    return <Box
+        style={{ width: 300, height: 300, ...style }}
+        bg={'bgColor'}
+        color={'text'}
+        borderColor={'borderColor'}
+        borderWidth='thin'
+        borderWidth='1px' borderRadius='lg'
+        padding={1}
+    >
+      UI for {link?.id || 0} goes here.
+    </Box>
   }
 }
 ```
