@@ -77,7 +77,7 @@ function b() {
 ```
 ### With namespaces by using debug
 Use this if you need to understand namespace of logs
-```
+```ts
 process.env.DEBUG_COLORS = "false";
 process.env.DEBUG = "myPackage*";
 process.env.DEBUG_HIDE_DATE = "true";
