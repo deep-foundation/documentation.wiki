@@ -47,85 +47,94 @@ cd packages/deeplinks && npm run snapshot:last && cd ../..;
 ## Log in handler
 ### Simple by using winston
 ```ts
-import { Writable } from "stream";
-import winston from "winston";
+import { DeepClient } from "@deep-foundation/deeplinks/imports/client";
 
-let logs: Array<any> = [];
-const stream = new Writable();
-stream._write = (chunk, encoding, next) => {
-  logs.push(chunk.toString());
-  next();
+async ({ deep }: { deep: DeepClient }) => {
+  const { Writable } = await import("stream");
+  const { default: winston } = await import("winston");
+
+  let logs: Array<any> = [];
+  const stream = new Writable();
+  stream._write = (chunk, encoding, next) => {
+    logs.push(chunk.toString());
+    next();
+  };
+
+  const streamTransport = new winston.transports.Stream({ stream });
+  const logger = winston.createLogger({ transports: [streamTransport] });
+
+  a();
+  b();
+
+  console.log({ logs });
+
+  function a() {
+    const aLogger = logger.child({ label: a.name });
+    aLogger.info(`Hello, World!`);
+  }
+
+  function b() {
+    const bLogger = logger.child({ label: b.name });
+    bLogger.info(`Hello, World!`);
+  }
 };
 
-const streamTransport = new winston.transports.Stream({ stream });
-const logger = winston.createLogger({ transports: [streamTransport] });
-
-a();
-b();
-
-console.log({ logs });
-
-function a() {
-  const aLogger = logger.child({ label: a.name });
-  aLogger.info(`Hello, World!`);
-}
-
-function b() {
-  const bLogger = logger.child({ label: b.name });
-  bLogger.info(`Hello, World!`);
-}
 ```
 ### With namespaces by using debug
 Use this if you need to understand namespace of logs
 ```ts
-process.env.DEBUG_COLORS = "false";
-process.env.DEBUG = "myPackage*";
-process.env.DEBUG_HIDE_DATE = "true";
+import { DeepClient } from "@deep-foundation/deeplinks/imports/client";
 
-const { default: debug } = await import("debug");
+async ({ deep }: { deep: DeepClient }) => {
+  process.env.DEBUG_COLORS = "false";
+  process.env.DEBUG = "myPackage*";
+  process.env.DEBUG_HIDE_DATE = "true";
 
-const logs: Array<any> = [];
+  const { default: debug } = await import("debug");
 
-const handlerLog = debug("myPackage");
-handlerLog.log = (...messages: Array<string>) => {
-  logs.push(...messages);
-};
-handlerLog.enabled = true;
-handlerLog.log("Hello, World!");
+  const logs: Array<any> = [];
 
-function a() {
-  const log = handlerLog.extend("a");
-  log("Hello, World!");
-}
+  const handlerLog = debug("myPackage");
+  handlerLog.log = (...messages: Array<string>) => {
+    logs.push(...messages);
+  };
+  handlerLog.enabled = true;
+  handlerLog.log("Hello, World!");
 
-function b() {
-  const bLog = handlerLog.extend("b");
-  bLog("Hello, World!");
-  function c() {
-    const cLog = bLog.extend("c");
-    cLog("Hello, World!");
-  }
-  c();
-}
-
-class MyClass {
-  log = handlerLog.extend("MyClass");
-  constructor() {
-    this.log("Hello, World!");
-  }
-
-  myClassFunction() {
-    const log = this.log.extend(this.myClassFunction.name);
+  function a() {
+    const log = handlerLog.extend("a");
     log("Hello, World!");
   }
-}
 
-a();
-b();
-const myClass = new MyClass();
-myClass.myClassFunction();
+  function b() {
+    const bLog = handlerLog.extend("b");
+    bLog("Hello, World!");
+    function c() {
+      const cLog = bLog.extend("c");
+      cLog("Hello, World!");
+    }
+    c();
+  }
 
-console.log({ logs });
+  class MyClass {
+    log = handlerLog.extend("MyClass");
+    constructor() {
+      this.log("Hello, World!");
+    }
+
+    myClassFunction() {
+      const log = this.log.extend(this.myClassFunction.name);
+      log("Hello, World!");
+    }
+  }
+
+  a();
+  b();
+  const myClass = new MyClass();
+  myClass.myClassFunction();
+
+  console.log({ logs });
+};
 
 ```
 
