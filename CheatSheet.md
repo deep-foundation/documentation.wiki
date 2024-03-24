@@ -44,6 +44,38 @@ cd packages/deeplinks && npm run snapshot:create && cd ../..;
 cd packages/deeplinks && npm run snapshot:last && cd ../..;
 ```
 
+## Log in handler
+```ts
+import { Writable } from "stream";
+import winston from "winston";
+
+let logs: Array<any> = [];
+const stream = new Writable();
+stream._write = (chunk, encoding, next) => {
+  logs.push(chunk.toString());
+  next();
+};
+
+const streamTransport = new winston.transports.Stream({ stream });
+const logger = winston.createLogger({ transports: [streamTransport] });
+
+a();
+b();
+
+console.log({ logs });
+
+function a() {
+  const aLogger = logger.child({ label: a.name });
+  aLogger.info(`Hello, World!`);
+}
+
+function b() {
+  const bLogger = logger.child({ label: b.name });
+  bLogger.info(`Hello, World!`);
+}
+
+```
+
 ## Simple Client Handler
 ```
 async ({ deep, require }) => {
