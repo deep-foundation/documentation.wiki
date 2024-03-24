@@ -45,6 +45,7 @@ cd packages/deeplinks && npm run snapshot:last && cd ../..;
 ```
 
 ## Log in handler
+### Simple by using winston
 ```ts
 import { Writable } from "stream";
 import winston from "winston";
@@ -73,6 +74,58 @@ function b() {
   const bLogger = logger.child({ label: b.name });
   bLogger.info(`Hello, World!`);
 }
+```
+### With namespaces by using debug
+Use this if you need to understand namespace of logs
+```
+process.env.DEBUG_COLORS = "false";
+process.env.DEBUG = "myPackage*";
+process.env.DEBUG_HIDE_DATE = "true";
+
+const { default: debug } = await import("debug");
+
+const logs: Array<any> = [];
+
+const handlerLog = debug("myPackage");
+handlerLog.log = (...messages: Array<string>) => {
+  logs.push(...messages);
+};
+handlerLog.enabled = true;
+handlerLog.log("Hello, World!");
+
+function a() {
+  const log = handlerLog.extend("a");
+  log("Hello, World!");
+}
+
+function b() {
+  const bLog = handlerLog.extend("b");
+  bLog("Hello, World!");
+  function c() {
+    const cLog = bLog.extend("c");
+    cLog("Hello, World!");
+  }
+  c();
+}
+
+class MyClass {
+  log = handlerLog.extend("MyClass");
+  constructor() {
+    this.log("Hello, World!");
+  }
+
+  myClassFunction() {
+    const log = this.log.extend(this.myClassFunction.name);
+    log("Hello, World!");
+  }
+}
+
+a();
+b();
+const myClass = new MyClass();
+myClass.myClassFunction();
+
+console.log({ logs });
 
 ```
 
